@@ -1,0 +1,244 @@
+{
+ "doctype": "DocType",
+ "name": "Poultry Outgrower Settlement",
+ "module": "Poultry",
+ "engine": "InnoDB",
+ "custom": 0,
+ "modified": "2026-12-08 12:00:00.000000",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "settlement_date",
+   "fieldtype": "Date",
+   "label": "Settlement Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "poultry_batch",
+   "fieldtype": "Link",
+   "label": "Contract Flock",
+   "options": "Poultry Batch",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "farmer",
+   "fieldtype": "Link",
+   "label": "Outgrower",
+   "read_only": 1,
+   "options": "Poultry Farmer",
+   "fetch_from": "poultry_batch.farmer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "growing_charge_scheme",
+   "fieldtype": "Link",
+   "label": "Growing Charge Scheme",
+   "read_only": 1,
+   "options": "Poultry Growing Charge Scheme",
+   "fetch_from": "poultry_batch.growing_charge_scheme"
+  },
+  {
+   "fieldname": "payment_method",
+   "fieldtype": "Select",
+   "label": "Payment Method",
+   "options": "\nTelebirr\nCBE Birr\nBank Transfer\nCash"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Delivery to Plant"
+  },
+  {
+   "fieldname": "birds_delivered",
+   "fieldtype": "Int",
+   "label": "Birds Delivered",
+   "reqd": 1
+  },
+  {
+   "fieldname": "avg_weight_kg",
+   "fieldtype": "Float",
+   "label": "Avg Live Weight (kg)",
+   "reqd": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "total_live_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Live Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fcr",
+   "fieldtype": "Float",
+   "label": "FCR",
+   "read_only": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "mortality_pct",
+   "fieldtype": "Percent",
+   "label": "Mortality %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Calculation"
+  },
+  {
+   "fieldname": "rate_per_kg",
+   "fieldtype": "Currency",
+   "label": "Rate per kg (from scheme bracket)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "growing_charge",
+   "fieldtype": "Currency",
+   "label": "Growing Charge",
+   "read_only": 1
+  },
+  {
+   "fieldname": "performance_bonus",
+   "fieldtype": "Currency",
+   "label": "Performance Bonus",
+   "read_only": 1,
+   "description": "Paid when FCR and mortality beat the thresholds in Poultry Settings."
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "input_deductions",
+   "fieldtype": "Currency",
+   "label": "Less: Inputs Issued (recoverable)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_payable",
+   "fieldtype": "Currency",
+   "label": "Net Payable to Outgrower",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "section_break_accounting",
+   "fieldtype": "Section Break",
+   "label": "Accounting & Payment"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_accounting",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "\nUnpaid\nPartly Paid\nPaid",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Paid Amount",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Poultry Outgrower Settlement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "format:BIOS-SET-{YYYY}-{#####}",
+ "naming_rule": "Expression (old style)",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Poultry Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Outgrower Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ]
+}

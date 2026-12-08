@@ -1,0 +1,115 @@
+{
+    "doctype": "DocType",
+    "name": "Poultry Shed",
+    "module": "Poultry",
+    "engine": "InnoDB",
+    "autoname": "field:shed_name",
+    "fields": [
+        {
+            "fieldname": "shed_name",
+            "fieldtype": "Data",
+            "label": "Shed Name",
+            "reqd": 1,
+            "unique": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "capacity",
+            "fieldtype": "Int",
+            "label": "Capacity (Birds)",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "location",
+            "fieldtype": "Data",
+            "label": "Location"
+        },
+        {
+            "fieldname": "site",
+            "fieldtype": "Link",
+            "label": "Site",
+            "options": "Poultry Site",
+            "in_list_view": 1,
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "column_break_shed",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "is_active",
+            "fieldtype": "Check",
+            "label": "Is Active",
+            "default": "1",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "default_feed_warehouse",
+            "fieldtype": "Link",
+            "label": "Default Feed Warehouse",
+            "options": "Warehouse",
+            "description": "Batches placed in this shed default their Feed Warehouse from here if left blank"
+        },
+        {
+            "fieldname": "section_break_occupancy",
+            "fieldtype": "Section Break",
+            "label": "Occupancy"
+        },
+        {
+            "fieldname": "occupancy_status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Empty\nOccupied",
+            "default": "Empty",
+            "read_only": 1,
+            "in_list_view": 1,
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "active_flocks",
+            "fieldtype": "Int",
+            "label": "Active Flocks",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_occupancy",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "birds_in_shed",
+            "fieldtype": "Int",
+            "label": "Birds in Shed",
+            "read_only": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "available_capacity",
+            "fieldtype": "Int",
+            "label": "Available Capacity",
+            "read_only": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Poultry Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Poultry Attendant",
+            "read": 1
+        }
+    ],
+    "modified": "2026-12-08 09:00:00.000000"
+}

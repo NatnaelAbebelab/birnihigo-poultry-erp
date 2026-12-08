@@ -1,0 +1,176 @@
+{
+    "doctype": "DocType",
+    "name": "Poultry Farmer",
+    "module": "Poultry",
+    "engine": "InnoDB",
+    "autoname": "format:FMR-{YYYY}-{#####}",
+    "naming_rule": "Expression (old style)",
+    "fields": [
+        {
+            "fieldname": "farmer_name",
+            "fieldtype": "Data",
+            "label": "Farmer Name",
+            "reqd": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "phone",
+            "fieldtype": "Data",
+            "label": "Phone"
+        },
+        {
+            "fieldname": "column_break_farmer_1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "branch",
+            "fieldtype": "Data",
+            "label": "Branch",
+            "description": "Region or collection branch this farmer belongs to",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "line",
+            "fieldtype": "Data",
+            "label": "Line",
+            "description": "Route within the branch",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "is_active",
+            "fieldtype": "Check",
+            "label": "Is Active",
+            "default": "1",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "address",
+            "fieldtype": "Small Text",
+            "label": "Address"
+        },
+        {
+            "fieldname": "section_break_bios",
+            "fieldtype": "Section Break",
+            "label": "BIOS Outgrower Profile"
+        },
+        {
+            "fieldname": "program",
+            "fieldtype": "Select",
+            "label": "Program",
+            "options": "BIOS\nCBF",
+            "default": "BIOS",
+            "in_list_view": 1,
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "cohort",
+            "fieldtype": "Data",
+            "label": "Cohort",
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "enrollment_date",
+            "fieldtype": "Date",
+            "label": "Enrollment Date"
+        },
+        {
+            "fieldname": "field_officer",
+            "fieldtype": "Data",
+            "label": "Field Officer"
+        },
+        {
+            "fieldname": "column_break_bios",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "gender",
+            "fieldtype": "Select",
+            "label": "Gender",
+            "options": "\nFemale\nMale",
+            "in_list_view": 1,
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "date_of_birth",
+            "fieldtype": "Date",
+            "label": "Date of Birth"
+        },
+        {
+            "fieldname": "is_youth",
+            "fieldtype": "Check",
+            "label": "Youth (15-29)",
+            "read_only": 1,
+            "in_standard_filter": 1,
+            "description": "Computed from Date of Birth."
+        },
+        {
+            "fieldname": "section_break_bios_loc",
+            "fieldtype": "Section Break",
+            "label": "Location & Capacity"
+        },
+        {
+            "fieldname": "site",
+            "fieldtype": "Link",
+            "label": "Outgrower Cluster",
+            "options": "Poultry Site"
+        },
+        {
+            "fieldname": "woreda",
+            "fieldtype": "Data",
+            "label": "Woreda"
+        },
+        {
+            "fieldname": "kebele",
+            "fieldtype": "Data",
+            "label": "Kebele"
+        },
+        {
+            "fieldname": "column_break_bios_loc",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "house_capacity",
+            "fieldtype": "Int",
+            "label": "House Capacity (birds)"
+        },
+        {
+            "fieldname": "supplier",
+            "fieldtype": "Link",
+            "label": "ERPNext Supplier",
+            "options": "Supplier",
+            "read_only": 1,
+            "no_copy": 1,
+            "description": "Created automatically; used for settlement payments."
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Poultry Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Outgrower Officer",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "report": 1,
+            "print": 1
+        }
+    ],
+    "modified": "2026-12-08 09:00:00.000000",
+    "title_field": "farmer_name",
+    "show_title_field_in_link": 1,
+    "search_fields": "farmer_name,phone,cohort"
+}

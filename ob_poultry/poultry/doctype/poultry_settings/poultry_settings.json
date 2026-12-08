@@ -1,0 +1,171 @@
+{
+    "doctype": "DocType",
+    "name": "Poultry Settings",
+    "module": "Poultry",
+    "engine": "InnoDB",
+    "issingle": 1,
+    "fields": [
+        {
+            "fieldname": "defaults_tab",
+            "fieldtype": "Tab Break",
+            "label": "Defaults"
+        },
+        {
+            "fieldname": "company",
+            "fieldtype": "Link",
+            "label": "Company",
+            "options": "Company",
+            "description": "Company used for stock and accounting entries."
+        },
+        {
+            "fieldname": "defaults_help",
+            "fieldtype": "HTML",
+            "options": "<p class='text-muted small'>Use <b>Create Default Masters</b> to create the standard items, warehouses, accounts and roles in one click.</p>"
+        },
+        {
+            "fieldname": "column_break_defaults_1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "default_feed_warehouse",
+            "fieldtype": "Link",
+            "label": "Default Feed Warehouse",
+            "options": "Warehouse"
+        },
+        {
+            "fieldname": "bios_warehouse",
+            "fieldtype": "Link",
+            "label": "BIOS Input Store",
+            "options": "Warehouse",
+            "description": "Default store that feed, vaccines and equipment are issued from to outgrowers."
+        },
+        {
+            "fieldname": "chick_warehouse",
+            "fieldtype": "Link",
+            "label": "Hatchery Chick Warehouse",
+            "options": "Warehouse",
+            "description": "Default store that day-old chicks are issued from."
+        },
+        {
+            "fieldname": "items_section",
+            "fieldtype": "Section Break",
+            "label": "Items"
+        },
+        {
+            "fieldname": "day_old_chick_item",
+            "fieldtype": "Link",
+            "label": "Day-old Chick Item",
+            "options": "Item"
+        },
+        {
+            "fieldname": "product_items",
+            "fieldtype": "Table",
+            "label": "Processing Products",
+            "options": "Poultry Product Item"
+        },
+        {
+            "fieldname": "accounts_section",
+            "fieldtype": "Section Break",
+            "label": "Accounts (BIOS)"
+        },
+        {
+            "fieldname": "growing_charge_account",
+            "fieldtype": "Link",
+            "label": "Growing Charge Expense Account",
+            "options": "Account"
+        },
+        {
+            "fieldname": "input_recovery_account",
+            "fieldtype": "Link",
+            "label": "Outgrower Inputs Recoverable Account",
+            "options": "Account",
+            "description": "Debited when inputs are issued on credit, credited when they are recovered at settlement."
+        },
+        {
+            "fieldname": "column_break_accounts_1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "outgrower_supplier_group",
+            "fieldtype": "Link",
+            "label": "Outgrower Supplier Group",
+            "options": "Supplier Group",
+            "description": "Each outgrower is created as a Supplier in this group."
+        },
+        {
+            "fieldname": "approvals_tab",
+            "fieldtype": "Tab Break",
+            "label": "Approvals"
+        },
+        {
+            "fieldname": "approvals_help",
+            "fieldtype": "HTML",
+            "options": "<p>Choose which documents need approval, who prepares them, and the approval steps in order. Then click <b>Apply Approval Workflows</b>. The last step submits the document; any step can reject it back to the preparer. Assign people to the approver roles in <i>User</i> settings.</p>"
+        },
+        {
+            "fieldname": "approval_documents",
+            "fieldtype": "Table",
+            "label": "Documents Requiring Approval",
+            "options": "Poultry Approval Document"
+        },
+        {
+            "fieldname": "approval_steps",
+            "fieldtype": "Table",
+            "label": "Approval Steps",
+            "options": "Poultry Approval Step"
+        },
+        {
+            "fieldname": "bios_tab",
+            "fieldtype": "Tab Break",
+            "label": "BIOS & Eggs"
+        },
+        {
+            "fieldname": "eggs_per_tray",
+            "fieldtype": "Int",
+            "label": "Eggs Per Tray",
+            "default": "30",
+            "reqd": 1
+        },
+        {
+            "fieldname": "section_break_bios_bonus",
+            "fieldtype": "Section Break",
+            "label": "BIOS Outgrower Performance Bonus"
+        },
+        {
+            "fieldname": "bonus_max_fcr",
+            "fieldtype": "Float",
+            "label": "Max FCR for Bonus",
+            "default": "1.7",
+            "precision": "3"
+        },
+        {
+            "fieldname": "bonus_max_mortality_pct",
+            "fieldtype": "Percent",
+            "label": "Max Mortality % for Bonus",
+            "default": "5"
+        },
+        {
+            "fieldname": "column_break_bios_bonus",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "bonus_rate_per_kg",
+            "fieldtype": "Currency",
+            "label": "Bonus Rate per kg Live Weight",
+            "default": "2"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1
+        },
+        {
+            "role": "Poultry Manager",
+            "read": 1,
+            "write": 1
+        }
+    ],
+    "modified": "2026-12-08 09:00:00.000000"
+}

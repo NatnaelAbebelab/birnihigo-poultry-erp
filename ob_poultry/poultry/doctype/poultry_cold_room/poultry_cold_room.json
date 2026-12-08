@@ -1,0 +1,113 @@
+{
+ "doctype": "DocType",
+ "name": "Poultry Cold Room",
+ "module": "Poultry",
+ "engine": "InnoDB",
+ "custom": 0,
+ "modified": "2026-12-08 09:00:00.000000",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "cold_room_name",
+   "fieldtype": "Data",
+   "label": "Cold Room Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Poultry Site",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "room_type",
+   "fieldtype": "Select",
+   "label": "Room Type",
+   "options": "Chiller\nBlast Freezer\nFrozen Store\nReefer Truck",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_temp_c",
+   "fieldtype": "Float",
+   "label": "Min Temperature (\u00b0C)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "max_temp_c",
+   "fieldtype": "Float",
+   "label": "Max Temperature (\u00b0C)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "capacity_kg",
+   "fieldtype": "Float",
+   "label": "Capacity (kg)"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Stock Warehouse",
+   "options": "Warehouse",
+   "description": "Created automatically when left blank and a Company is set in Poultry Settings."
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "field:cold_room_name",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Poultry Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Processing Supervisor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ]
+}

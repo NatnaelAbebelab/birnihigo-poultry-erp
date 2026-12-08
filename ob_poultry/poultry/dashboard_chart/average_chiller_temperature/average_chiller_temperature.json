@@ -1,0 +1,23 @@
+{
+    "doctype": "Dashboard Chart",
+    "name": "Average Chiller Temperature",
+    "chart_name": "Average Chiller Temperature",
+    "module": "Poultry",
+    "chart_type": "Average",
+    "document_type": "Poultry Cold Chain Log",
+    "based_on": "reading_time",
+    "timeseries": 1,
+    "time_interval": "Daily",
+    "timespan": "Last Month",
+    "type": "Line",
+    "filters_json": "[[\"Poultry Cold Chain Log\", \"max_temp_c\", \">\", \"0\", false]]",
+    "dynamic_filters_json": "[]",
+    "is_public": 1,
+    "is_standard": 1,
+    "number_of_groups": 0,
+    "use_report_chart": 0,
+    "y_axis": [],
+    "modified": "2026-12-08 09:00:00.000000",
+    "value_based_on": "temperature_c",
+    "color": "#29cdff"
+}

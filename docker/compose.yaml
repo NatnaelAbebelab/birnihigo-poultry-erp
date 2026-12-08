@@ -1,0 +1,168 @@
+# Birnihigo ERP demo: ERPNext v16 + OB Poultry with Birnihigo demo data, all on one machine.
+#
+#   docker compose -f docker/compose.yaml up -d --build      (or run docker\start-demo.ps1)
+#   open http://localhost:8080   user: Administrator  password: admin
+#
+# First start builds the image and seeds the demo (5-15 minutes). Follow it with:
+#   docker compose -f docker/compose.yaml logs -f create-site
+#
+# Based on frappe_docker's single-file pwd.yml.
+name: birnihigo-erp
+
+x-erp: &erp
+  image: birnihigo-erp:local
+  pull_policy: never
+  networks: [frappe_network]
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+
+x-depends-configured: &depends-configured
+  depends_on:
+    configurator:
+      condition: service_completed_successfully
+
+services:
+  # Builds the image once; every other ERP service reuses birnihigo-erp:local.
+  configurator:
+    <<: *erp
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        ERPNEXT_VERSION: ${ERPNEXT_VERSION:-v16.62.0}
+    pull_policy: build
+    restart: "no"
+    entrypoint: [bash, -c]
+    command:
+      - >
+        ls -1 apps > sites/apps.txt;
+        bench set-config -g db_host $$DB_HOST;
+        bench set-config -gp db_port $$DB_PORT;
+        bench set-config -g redis_cache "redis://$$REDIS_CACHE";
+        bench set-config -g redis_queue "redis://$$REDIS_QUEUE";
+        bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
+        bench set-config -gp socketio_port $$SOCKETIO_PORT;
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      REDIS_CACHE: redis-cache:6379
+      REDIS_QUEUE: redis-queue:6379
+      SOCKETIO_PORT: "9000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  create-site:
+    <<: [*erp, *depends-configured]
+    restart: "no"
+    entrypoint: [bash, -c]
+    command:
+      - >
+        wait-for-it -t 120 db:3306;
+        wait-for-it -t 120 redis-cache:6379;
+        wait-for-it -t 120 redis-queue:6379;
+        if [ -d "sites/frontend" ]; then
+          echo "Site already exists, skipping creation";
+        else
+          echo "Creating site and installing ERPNext + OB Poultry (a few minutes)...";
+          bench new-site --mariadb-user-host-login-scope='%' --admin-password=admin --db-root-username=root --db-root-password=admin --install-app erpnext --install-app ob_poultry --set-default frontend || exit 1;
+        fi;
+        bench --site frontend list-apps | grep -q ob_poultry || bench --site frontend install-app ob_poultry;
+        bench --site frontend migrate;
+        echo "Loading Birnihigo demo data (several minutes on first run)...";
+        bench --site frontend execute ob_poultry.demo.birnihigo.setup || exit 1;
+        bench --site frontend clear-cache;
+        echo "=============================================================";
+        echo " Birnihigo ERP demo is ready: http://localhost:$${HTTP_PORT:-8080}";
+        echo " Administrator / admin   or   manager@birnihigo.demo / Birnihigo@2026";
+        echo "=============================================================";
+    environment:
+      HTTP_PORT: ${HTTP_PORT:-8080}
+
+  backend:
+    <<: [*erp, *depends-configured]
+    restart: unless-stopped
+
+  frontend:
+    <<: *erp
+    restart: unless-stopped
+    command: [nginx-entrypoint.sh]
+    stop_signal: SIGQUIT
+    stop_grace_period: 10s
+    environment:
+      BACKEND: backend:8000
+      FRAPPE_SITE_NAME_HEADER: frontend
+      SOCKETIO: websocket:9000
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: 120
+      CLIENT_MAX_BODY_SIZE: 50m
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    depends_on: [websocket, backend]
+
+  websocket:
+    <<: [*erp, *depends-configured]
+    restart: unless-stopped
+    command: [node, /home/frappe/frappe-bench/apps/frappe/socketio.js]
+    environment:
+      FRAPPE_REDIS_CACHE: redis://redis-cache:6379
+      FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
+
+  queue-long:
+    <<: [*erp, *depends-configured]
+    restart: unless-stopped
+    command: [bench, worker, --queue, "long,default,short"]
+    environment:
+      FRAPPE_REDIS_CACHE: redis://redis-cache:6379
+      FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
+
+  scheduler:
+    <<: [*erp, *depends-configured]
+    restart: unless-stopped
+    command: [bench, schedule]
+
+  db:
+    image: mariadb:11.8
+    networks: [frappe_network]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MARIADB_ROOT_PASSWORD: admin
+    volumes:
+      - db-data:/var/lib/mysql
+
+  redis-queue:
+    image: redis:7-alpine
+    networks: [frappe_network]
+    restart: unless-stopped
+    volumes:
+      - redis-queue-data:/data
+
+  redis-cache:
+    image: redis:7-alpine
+    networks: [frappe_network]
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  redis-queue-data:
+  sites:
+  logs:
+
+networks:
+  frappe_network:
+    driver: bridge

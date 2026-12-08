@@ -1,0 +1,141 @@
+{
+ "doctype": "DocType",
+ "name": "Poultry Cold Chain Log",
+ "module": "Poultry",
+ "engine": "InnoDB",
+ "custom": 0,
+ "modified": "2026-12-08 09:00:00.000000",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "cold_room",
+   "fieldtype": "Link",
+   "label": "Cold Room",
+   "options": "Poultry Cold Room",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reading_time",
+   "fieldtype": "Datetime",
+   "label": "Reading Time",
+   "reqd": 1,
+   "default": "now",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "temperature_c",
+   "fieldtype": "Float",
+   "label": "Temperature (\u00b0C)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "humidity_pct",
+   "fieldtype": "Percent",
+   "label": "Humidity %"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "read_only": 1,
+   "options": "\nOK\nBreach",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "read_only": 1,
+   "options": "Poultry Site",
+   "fetch_from": "cold_room.site"
+  },
+  {
+   "fieldname": "min_temp_c",
+   "fieldtype": "Float",
+   "label": "Allowed Min (\u00b0C)",
+   "read_only": 1,
+   "fetch_from": "cold_room.min_temp_c"
+  },
+  {
+   "fieldname": "max_temp_c",
+   "fieldtype": "Float",
+   "label": "Allowed Max (\u00b0C)",
+   "read_only": 1,
+   "fetch_from": "cold_room.max_temp_c"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "processing_batch",
+   "fieldtype": "Link",
+   "label": "Processing Lot",
+   "options": "Poultry Processing Batch"
+  },
+  {
+   "fieldname": "recorded_by",
+   "fieldtype": "Data",
+   "label": "Recorded By"
+  },
+  {
+   "fieldname": "corrective_action",
+   "fieldtype": "Small Text",
+   "label": "Corrective Action",
+   "depends_on": "eval:doc.status=='Breach'",
+   "mandatory_depends_on": "eval:doc.status=='Breach'"
+  }
+ ],
+ "sort_field": "reading_time",
+ "sort_order": "DESC",
+ "autoname": "format:CCL-{YYYY}-{#####}",
+ "naming_rule": "Expression (old style)",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Poultry Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Processing Supervisor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ]
+}

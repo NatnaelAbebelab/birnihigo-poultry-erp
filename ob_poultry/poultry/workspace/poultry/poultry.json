@@ -1,0 +1,720 @@
+{
+ "app": "ob_poultry",
+ "charts": [
+  {
+   "chart_name": "Birds Processed per Week",
+   "label": "Birds Processed per Week"
+  },
+  {
+   "chart_name": "Average Chiller Temperature",
+   "label": "Average Chiller Temperature"
+  },
+  {
+   "chart_name": "Daily Flock Mortality",
+   "label": "Daily Flock Mortality"
+  },
+  {
+   "chart_name": "Outgrower Payouts",
+   "label": "Outgrower Payouts"
+  }
+ ],
+ "content": "[{\"id\": \"poultryHeader\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Poultry</b></span>\", \"col\": 12}}, {\"id\": \"poultryShortcuts1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Poultry Batch\", \"col\": 3}}, {\"id\": \"poultryShortcuts2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Daily Log\", \"col\": 3}}, {\"id\": \"poultryShortcuts3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vaccination Due\", \"col\": 3}}, {\"id\": \"poultryShortcuts4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Feed Formulas\", \"col\": 3}}, {\"id\": \"poultryOverviewHeader\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Overview</b></span>\", \"col\": 12}}, {\"id\": \"poultryNC1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Batches\", \"col\": 3}}, {\"id\": \"poultryNC2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Active Birds\", \"col\": 3}}, {\"id\": \"poultryNC3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Vaccinations\", \"col\": 3}}, {\"id\": \"poultryNC4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Feed Formulas\", \"col\": 3}}, {\"id\": \"poultryNC5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Eggs Produced Today\", \"col\": 3}}, {\"id\": \"poultryNC6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Feed Consumed Today (Kg)\", \"col\": 3}}, {\"id\": \"poultryNC7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Mortality Today\", \"col\": 3}}, {\"id\": \"poultryNC8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Culled Today\", \"col\": 3}}, {\"id\": \"poultryNCB0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Birds Processed This Month\", \"col\": 4}}, {\"id\": \"poultryNCB1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cold Chain Breaches (7 days)\", \"col\": 4}}, {\"id\": \"poultryNCB2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Outgrowers\", \"col\": 4}}, {\"id\": \"poultryNCB3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Women Outgrowers\", \"col\": 4}}, {\"id\": \"poultryNCB4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Youth Outgrowers\", \"col\": 4}}, {\"id\": \"poultryNCB5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"By-products Rendered This Month (kg)\", \"col\": 4}}, {\"id\": \"poultryNCSpacer\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"poultrySpacer1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"poultryChartsHeader\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Operations Trends</b></span>\", \"col\": 12}}, {\"id\": \"poultryChart0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Birds Processed per Week\", \"col\": 6}}, {\"id\": \"poultryChart1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Average Chiller Temperature\", \"col\": 6}}, {\"id\": \"poultryChart2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Flock Mortality\", \"col\": 6}}, {\"id\": \"poultryChart3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Outgrower Payouts\", \"col\": 6}}, {\"id\": \"poultryChartSpacer\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"poultryCardsHeader\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Masters &amp; Reports</b></span>\", \"col\": 12}}, {\"id\": \"poultryCardFlock\", \"type\": \"card\", \"data\": {\"card_name\": \"Flock Management\", \"col\": 4}}, {\"id\": \"poultryCardVac\", \"type\": \"card\", \"data\": {\"card_name\": \"Vaccination\", \"col\": 4}}, {\"id\": \"poultryCardFeed\", \"type\": \"card\", \"data\": {\"card_name\": \"Feed Mill\", \"col\": 4}}, {\"id\": \"poultryCardHatchery\", \"type\": \"card\", \"data\": {\"card_name\": \"Hatchery\", \"col\": 4}}, {\"id\": \"poultryCardContract\", \"type\": \"card\", \"data\": {\"card_name\": \"Contract Farming\", \"col\": 4}}, {\"id\": \"poultryCardSales\", \"type\": \"card\", \"data\": {\"card_name\": \"Sales\", \"col\": 4}}, {\"id\": \"poultryCardReports\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"poultryCardB0\", \"type\": \"card\", \"data\": {\"card_name\": \"Processing & Cold Chain\", \"col\": 4}}, {\"id\": \"poultryCardB1\", \"type\": \"card\", \"data\": {\"card_name\": \"Traceability\", \"col\": 4}}, {\"id\": \"poultryCardB2\", \"type\": \"card\", \"data\": {\"card_name\": \"BIOS Outgrowers\", \"col\": 4}}, {\"id\": \"poultryCardB3\", \"type\": \"card\", \"data\": {\"card_name\": \"Rendering & Waste\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "bird",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Poultry",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Flock Management",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Shed",
+   "link_to": "Poultry Shed",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Breed",
+   "link_to": "Poultry Breed",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Batch",
+   "link_to": "Poultry Batch",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Daily Log",
+   "link_to": "Poultry Daily Log",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Benchmark",
+   "link_to": "Poultry Benchmark",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Settings",
+   "link_to": "Poultry Settings",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Vaccination",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Vaccination Record",
+   "link_to": "Poultry Vaccination Record",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Vaccination Due",
+   "link_to": "Poultry Vaccination Due",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Schedule Template",
+   "link_to": "Poultry Vaccination Schedule Template",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Feed Mill",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Feed Formula",
+   "link_to": "Poultry Feed Formula",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Feed Production",
+   "link_to": "Poultry Feed Production",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Hatchery",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Hatchery",
+   "link_to": "Poultry Hatchery",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Hatch",
+   "link_to": "Poultry Hatch",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Chick Transfer",
+   "link_to": "Poultry Chick Transfer",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Contract Farming",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Farmer",
+   "link_to": "Poultry Farmer",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Growing Charge Scheme",
+   "link_to": "Poultry Growing Charge Scheme",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Sales",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Egg Sale",
+   "link_to": "Poultry Egg Sale",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Reports",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Mortality Report",
+   "link_to": "Poultry Mortality Report",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Batch Analysis",
+   "link_to": "Poultry Batch Analysis",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Growing Charges",
+   "link_to": "Poultry Growing Charges",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Empty Sheds",
+   "link_to": "Poultry Empty Sheds",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Batch Performance Review",
+   "link_to": "Poultry Batch Performance Review",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Bird Count Trend",
+   "link_to": "Poultry Bird Count Trend",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Egg Production Report",
+   "link_to": "Poultry Egg Production Report",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Feed Consumption Report",
+   "link_to": "Poultry Feed Consumption Report",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Bodyweight Report",
+   "link_to": "Poultry Bodyweight Report",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Chick Summary",
+   "link_to": "Poultry Chick Summary",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Chick Stock",
+   "link_to": "Poultry Chick Stock",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Feed Production Summary",
+   "link_to": "Poultry Feed Production Summary",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Compare Formula",
+   "link_to": "Poultry Compare Formula",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Egg Production Cost",
+   "link_to": "Poultry Egg Production Cost",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Net Egg Stock",
+   "link_to": "Poultry Net Egg Stock",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Processing & Cold Chain",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Processing Batch",
+   "link_to": "Poultry Processing Batch",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Cold Room",
+   "link_to": "Poultry Cold Room",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Cold Chain Log",
+   "link_to": "Poultry Cold Chain Log",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Processing Yield",
+   "link_to": "Poultry Processing Yield",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Cold Chain Compliance",
+   "link_to": "Poultry Cold Chain Compliance",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Traceability",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Trace a Lot or Flock",
+   "link_to": "Poultry Traceability",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Site",
+   "link_to": "Poultry Site",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "BIOS Outgrowers",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 4,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Outgrower",
+   "link_to": "Poultry Farmer",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Input Issue",
+   "link_to": "Poultry Outgrower Input Issue",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Settlement",
+   "link_to": "Poultry Outgrower Settlement",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "BIOS Outgrower Summary",
+   "link_to": "BIOS Outgrower Summary",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Rendering & Waste",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Rendering Batch",
+   "link_to": "Poultry Rendering Batch",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Waste Recovery Log",
+   "link_to": "Poultry Waste Recovery Log",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  }
+ ],
+ "module": "Poultry",
+ "name": "Poultry",
+ "number_cards": [
+  {
+   "number_card_name": "Active Batches",
+   "label": "Active Batches"
+  },
+  {
+   "number_card_name": "Total Active Birds",
+   "label": "Total Active Birds"
+  },
+  {
+   "number_card_name": "Pending Vaccinations",
+   "label": "Pending Vaccinations"
+  },
+  {
+   "number_card_name": "Active Feed Formulas",
+   "label": "Active Feed Formulas"
+  },
+  {
+   "number_card_name": "Eggs Produced Today",
+   "label": "Eggs Produced Today"
+  },
+  {
+   "number_card_name": "Feed Consumed Today (Kg)",
+   "label": "Feed Consumed Today (Kg)"
+  },
+  {
+   "number_card_name": "Mortality Today",
+   "label": "Mortality Today"
+  },
+  {
+   "number_card_name": "Culled Today",
+   "label": "Culled Today"
+  },
+  {
+   "number_card_name": "Birds Processed This Month",
+   "label": "Birds Processed This Month"
+  },
+  {
+   "number_card_name": "Cold Chain Breaches (7 days)",
+   "label": "Cold Chain Breaches (7 days)"
+  },
+  {
+   "number_card_name": "Active Outgrowers",
+   "label": "Active Outgrowers"
+  },
+  {
+   "number_card_name": "Women Outgrowers",
+   "label": "Women Outgrowers"
+  },
+  {
+   "number_card_name": "Youth Outgrowers",
+   "label": "Youth Outgrowers"
+  },
+  {
+   "number_card_name": "By-products Rendered This Month (kg)",
+   "label": "By-products Rendered This Month (kg)"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "label": "Poultry Batch",
+   "link_to": "Poultry Batch",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Blue",
+   "stats_filter": "{}"
+  },
+  {
+   "label": "New Daily Log",
+   "link_to": "Poultry Daily Log",
+   "type": "DocType",
+   "doc_view": "New",
+   "color": "Green",
+   "stats_filter": "{}"
+  },
+  {
+   "label": "Vaccination Due",
+   "link_to": "Poultry Vaccination Due",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Orange",
+   "stats_filter": "{}"
+  },
+  {
+   "label": "Feed Formulas",
+   "link_to": "Poultry Feed Formula",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Yellow",
+   "stats_filter": "{}"
+  }
+ ],
+ "title": "Poultry",
+ "type": "Workspace",
+ "modified": "2026-12-08 09:00:00.000000"
+}

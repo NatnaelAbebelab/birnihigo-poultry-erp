@@ -1,0 +1,314 @@
+{
+ "doctype": "DocType",
+ "name": "Poultry Processing Batch",
+ "module": "Poultry",
+ "engine": "InnoDB",
+ "custom": 0,
+ "modified": "2026-12-08 12:00:00.000000",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "processing_date",
+   "fieldtype": "Date",
+   "label": "Processing Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "poultry_batch",
+   "fieldtype": "Link",
+   "label": "Broiler Flock",
+   "options": "Poultry Batch",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "lot_number",
+   "fieldtype": "Data",
+   "label": "Lot Number",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1,
+   "no_copy": 1,
+   "description": "Printed on every pack. Use it with the Traceability report."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Processing Plant",
+   "options": "Poultry Site"
+  },
+  {
+   "fieldname": "flock_source",
+   "fieldtype": "Data",
+   "label": "Flock Source",
+   "read_only": 1,
+   "fetch_from": "poultry_batch.flock_source"
+  },
+  {
+   "fieldname": "farmer",
+   "fieldtype": "Link",
+   "label": "Outgrower",
+   "read_only": 1,
+   "options": "Poultry Farmer",
+   "fetch_from": "poultry_batch.farmer",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "shed",
+   "fieldtype": "Link",
+   "label": "Shed",
+   "read_only": 1,
+   "options": "Poultry Shed",
+   "fetch_from": "poultry_batch.shed"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Live Bird Intake"
+  },
+  {
+   "fieldname": "birds_received",
+   "fieldtype": "Int",
+   "label": "Birds Received",
+   "reqd": 1
+  },
+  {
+   "fieldname": "doa_count",
+   "fieldtype": "Int",
+   "label": "Dead on Arrival"
+  },
+  {
+   "fieldname": "condemned_count",
+   "fieldtype": "Int",
+   "label": "Condemned (Post-mortem)"
+  },
+  {
+   "fieldname": "birds_processed",
+   "fieldtype": "Int",
+   "label": "Birds Processed",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "live_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Live Weight (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "avg_live_weight_kg",
+   "fieldtype": "Float",
+   "label": "Avg Live Weight (kg)",
+   "read_only": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Yield"
+  },
+  {
+   "fieldname": "dressed_weight_kg",
+   "fieldtype": "Float",
+   "label": "Dressed (Carcass) Weight (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dressing_pct",
+   "fieldtype": "Percent",
+   "label": "Dressing %",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "condemned_pct",
+   "fieldtype": "Percent",
+   "label": "Condemnation %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Outputs"
+  },
+  {
+   "fieldname": "outputs",
+   "fieldtype": "Table",
+   "label": "Outputs",
+   "options": "Poultry Processing Output"
+  },
+  {
+   "fieldname": "total_output_kg",
+   "fieldtype": "Float",
+   "label": "Total Output (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "offal_kg",
+   "fieldtype": "Float",
+   "label": "Offal to Rendering (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "feathers_kg",
+   "fieldtype": "Float",
+   "label": "Feathers to Rendering (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "blood_kg",
+   "fieldtype": "Float",
+   "label": "Blood to Rendering (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry (meat received)",
+   "options": "Stock Entry",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Created on approval: products are received into their cold-room warehouses."
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Food Safety: Halal & HACCP"
+  },
+  {
+   "fieldname": "halal_slaughter",
+   "fieldtype": "Check",
+   "label": "Halal Slaughter",
+   "default": "1"
+  },
+  {
+   "fieldname": "slaughterman",
+   "fieldtype": "Data",
+   "label": "Slaughterman",
+   "depends_on": "halal_slaughter"
+  },
+  {
+   "fieldname": "ante_mortem_ok",
+   "fieldtype": "Check",
+   "label": "Ante-mortem Inspection Passed"
+  },
+  {
+   "fieldname": "post_mortem_ok",
+   "fieldtype": "Check",
+   "label": "Post-mortem Inspection Passed"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chiller_temp_c",
+   "fieldtype": "Float",
+   "label": "Carcass Chiller Temp (\u00b0C)",
+   "description": "Critical control point: must be at or below 4 \u00b0C."
+  },
+  {
+   "fieldname": "haccp_status",
+   "fieldtype": "Select",
+   "label": "HACCP Status",
+   "read_only": 1,
+   "options": "\nPass\nFail",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "inspector",
+   "fieldtype": "Data",
+   "label": "Inspector"
+  },
+  {
+   "fieldname": "food_safety_notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Poultry Processing Batch",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "format:PROC-{YYYY}-{#####}",
+ "naming_rule": "Expression (old style)",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Poultry Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Processing Supervisor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "title_field": "lot_number",
+ "show_title_field_in_link": 0,
+ "search_fields": "lot_number,poultry_batch,farmer"
+}

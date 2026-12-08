@@ -1,0 +1,54 @@
+{
+ "doctype": "DocType",
+ "name": "Poultry Processing Output",
+ "module": "Poultry",
+ "engine": "InnoDB",
+ "custom": 0,
+ "modified": "2026-12-08 09:00:00.000000",
+ "track_changes": 0,
+ "fields": [
+  {
+   "fieldname": "product",
+   "fieldtype": "Select",
+   "label": "Product",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "options": "Whole Bird - Fresh\nWhole Bird - Frozen\nBreast Fillet\nLeg Quarter\nWings\nGiblets\nOffal (to Rendering)\nFeathers (to Rendering)\nBlood (to Rendering)"
+  },
+  {
+   "fieldname": "quantity_kg",
+   "fieldtype": "Float",
+   "label": "Quantity (kg)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "pack_count",
+   "fieldtype": "Int",
+   "label": "Packs / Cartons",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "storage",
+   "fieldtype": "Link",
+   "label": "Cold Room",
+   "options": "Poultry Cold Room",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Brand",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

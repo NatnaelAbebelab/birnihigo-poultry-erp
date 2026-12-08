@@ -1,0 +1,23 @@
+{
+    "doctype": "Dashboard Chart",
+    "name": "Daily Flock Mortality",
+    "chart_name": "Daily Flock Mortality",
+    "module": "Poultry",
+    "chart_type": "Sum",
+    "document_type": "Poultry Daily Log",
+    "based_on": "log_date",
+    "timeseries": 1,
+    "time_interval": "Daily",
+    "timespan": "Last Quarter",
+    "type": "Line",
+    "filters_json": "[[\"Poultry Daily Log\", \"docstatus\", \"=\", \"1\", false]]",
+    "dynamic_filters_json": "[]",
+    "is_public": 1,
+    "is_standard": 1,
+    "number_of_groups": 0,
+    "use_report_chart": 0,
+    "y_axis": [],
+    "modified": "2026-12-08 09:00:00.000000",
+    "value_based_on": "mortality_count",
+    "color": "#ff5858"
+}

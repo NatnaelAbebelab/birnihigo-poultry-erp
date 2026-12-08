@@ -1,0 +1,4 @@
+# Keep shell scripts and Docker files LF on Windows checkouts so they run inside Linux containers.
+*.sh text eol=lf
+docker/Dockerfile text eol=lf
+docker/compose.yaml text eol=lf

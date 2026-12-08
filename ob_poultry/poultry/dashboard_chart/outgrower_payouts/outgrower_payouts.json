@@ -1,0 +1,23 @@
+{
+    "doctype": "Dashboard Chart",
+    "name": "Outgrower Payouts",
+    "chart_name": "Outgrower Payouts",
+    "module": "Poultry",
+    "chart_type": "Sum",
+    "document_type": "Poultry Outgrower Settlement",
+    "based_on": "settlement_date",
+    "timeseries": 1,
+    "time_interval": "Monthly",
+    "timespan": "Last Year",
+    "type": "Bar",
+    "filters_json": "[[\"Poultry Outgrower Settlement\", \"docstatus\", \"=\", \"1\", false]]",
+    "dynamic_filters_json": "[]",
+    "is_public": 1,
+    "is_standard": 1,
+    "number_of_groups": 0,
+    "use_report_chart": 0,
+    "y_axis": [],
+    "modified": "2026-12-08 09:00:00.000000",
+    "value_based_on": "net_payable",
+    "color": "#28a745"
+}
